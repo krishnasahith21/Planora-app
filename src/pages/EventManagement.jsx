@@ -24,7 +24,7 @@ const initialChecklist = [
 ];
 
 const seats = Array.from(
-  { length: 30 },
+  { length: 100 },
   (_, index) => `${String.fromCharCode(65 + Math.floor(index / 6))}${(index % 6) + 1}`,
 );
 
@@ -141,7 +141,6 @@ export default function EventManagement() {
             <div key={event.id} className="space-y-4">
               <EventCard
                 event={event}
-                onManage={() => editEvent(event)}
                 onSelect={() => setSelectedEventId(event.id)}
               />
               {selectedEventId === event.id && (
@@ -164,10 +163,10 @@ export default function EventManagement() {
                       </span>
                     </div>
                   </div>
-                  <div className="mx-auto mb-4 max-w-sm rounded-lg bg-gray-100 py-2 text-center text-xs font-semibold uppercase tracking-widest text-gray-500">
+                  <div className="mx-auto mb-4 max-w-lg rounded-lg bg-gray-100 py-2 text-center text-xs font-semibold uppercase tracking-widest text-gray-500">
                     Stage
                   </div>
-                  <div className="mx-auto grid max-w-sm grid-cols-6 gap-2">
+                  <div className="mx-auto grid max-w-lg grid-cols-10 gap-2">
                     {seats.map((seat) => {
                       const bookedBy = seatBookings[event.id]?.[seat];
                       return (

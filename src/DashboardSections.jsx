@@ -340,7 +340,7 @@ const defaultEvent = {
   venue: "The Grand Palace",
 };
 
-export function EventManagement({ event = defaultEvent, onManage, onSelect }) {
+export function EventManagement({ event = defaultEvent, onSelect }) {
   const { navigateTo } = useAppUi();
   const formattedDate = new Date(`${event.date}T12:00:00`).toLocaleDateString(
     "en-IN",
@@ -380,10 +380,11 @@ export function EventManagement({ event = defaultEvent, onManage, onSelect }) {
         {event.venue}
       </p>
       <button
-        onClick={onManage || (() => navigateTo("Event Management"))}
+        type="button"
+        onClick={onSelect || (() => navigateTo("Event Management"))}
         className="bg-violet-700 text-white px-4 py-2 rounded-xl text-sm mt-4 w-full"
       >
-        Manage Event →
+        Reserve Your Seats →
       </button>
     </div>
   );
