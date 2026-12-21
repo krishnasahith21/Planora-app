@@ -21,7 +21,7 @@ const destinations = [
   {
     name: "Paris",
     country: "France",
-    image: "photo-1502602898657-3e917266f8880c",
+    image: "photo-1502602898657-3e91760cbb34",
     basePrice: 112000,
   },
   {
