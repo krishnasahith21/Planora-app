@@ -23,8 +23,8 @@ export default function Dashboard() {
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_300px] gap-5">
       <div className="min-w-0 space-y-5">
-        <Hero />
         <DemoBooking />
+        <Hero />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           <StatCard

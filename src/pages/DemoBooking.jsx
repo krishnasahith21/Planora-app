@@ -167,7 +167,7 @@ export default function DemoBooking() {
   }
 
   return (
-    <section className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+    <section className="grid grid-cols-1 items-start gap-5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
       <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950 via-violet-900 to-violet-700 text-white shadow-sm">
         <div className="p-6 md:p-8">
           <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider">
@@ -555,7 +555,7 @@ export default function DemoBooking() {
         </div>
       </section>
 
-      <section className="rounded-2xl bg-white p-5 shadow-sm xl:col-span-2">
+      <section className="rounded-2xl bg-white p-5 shadow-sm md:col-span-2">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold">My Trips</h2>
