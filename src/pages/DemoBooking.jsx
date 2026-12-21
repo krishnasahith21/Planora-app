@@ -15,31 +15,26 @@ const destinations = [
   {
     name: "Bali",
     country: "Indonesia",
-    image: "photo-1537996194471-e657df975ab4",
     basePrice: 62500,
   },
   {
     name: "Paris",
     country: "France",
-    image: "photo-1502602898657-3e91760cbb34",
     basePrice: 112000,
   },
   {
     name: "Dubai",
     country: "UAE",
-    image: "photo-1512453979798-5ea266f8880c",
     basePrice: 76000,
   },
   {
     name: "Goa",
     country: "India",
-    image: "photo-1512343879784-a960bf40e7f2",
     basePrice: 28000,
   },
   {
     name: "Singapore",
     country: "Singapore",
-    image: "photo-1525625293386-3f8f99389edd",
     basePrice: 69000,
   },
 ];
@@ -167,49 +162,33 @@ export default function DemoBooking() {
   }
 
   return (
-    <section className="grid grid-cols-1 items-start gap-5 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-      <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950 via-violet-900 to-violet-700 text-white shadow-sm">
-        <div className="p-6 md:p-8">
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider">
-            <TicketCheck size={15} /> Highlighted Demo Booking
+    <div className="space-y-5">
+      <section className="rounded-2xl bg-white p-5 shadow-sm md:p-6">
+        <div className="mb-5 rounded-2xl bg-gradient-to-br from-indigo-950 to-violet-800 p-4 text-white">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider">
+            <TicketCheck size={14} /> Highlighted Demo Booking
           </span>
-          <h2 className="mt-4 text-2xl font-bold">Try a complete trip booking</h2>
-          <p className="mt-2 max-w-md text-sm leading-6 text-violet-100">
-            Compare sample travel options, add passenger details, and confirm a
-            demo booking. No real reservations or payments are made.
+          <h2 className="mt-3 text-xl font-bold">Try a complete trip booking</h2>
+          <p className="mt-1 text-sm leading-5 text-violet-100">
+            Compare sample options and confirm a booking without real charges.
+          </p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3 text-xs text-violet-100">
+            <span className="flex items-center gap-1.5">
+              <MapPin size={14} />
+              {destination.name}, {destination.country}
+              {search && ` · ${formatDate(search.travelDate)}`}
+            </span>
+            <span className="flex items-center gap-1.5 font-semibold text-white">
+              <Wallet size={14} />
+              From {featuredPrice}
+            </span>
+          </div>
+          <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-4 text-violet-100">
+            <ShieldCheck size={14} className="mt-0.5 shrink-0" />
+            Demo only — no payment or supplier booking is created.
           </p>
         </div>
-        <div className="relative min-h-56">
-          <img
-            src={`https://images.unsplash.com/${destination.image}?w=900`}
-            alt={`${destination.name} destination`}
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/15 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-6">
-            <p className="flex items-center gap-1.5 text-sm text-violet-100">
-              <MapPin size={15} />
-              {destination.name}, {destination.country}
-            </p>
-            <h3 className="mt-1 text-2xl font-bold">{destination.name} Escape</h3>
-            <p className="mt-2 flex items-center gap-2 text-sm text-white/90">
-              <CalendarDays size={16} />
-              {search ? formatDate(search.travelDate) : "Choose your travel date"}
-            </p>
-            <p className="mt-3 flex items-center gap-2 text-sm font-semibold">
-              <Wallet size={16} />
-              Sample options from {featuredPrice} per traveler
-            </p>
-          </div>
-        </div>
-        <div className="flex items-start gap-3 p-6 text-sm text-violet-100 md:p-8">
-          <ShieldCheck size={19} className="mt-0.5 shrink-0" />
-          Demo only — sample prices are for illustration. Nothing is charged
-          and no supplier booking is created.
-        </div>
-      </div>
 
-      <section className="rounded-2xl bg-white p-5 shadow-sm md:p-6">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-violet-700">
@@ -555,7 +534,7 @@ export default function DemoBooking() {
         </div>
       </section>
 
-      <section className="rounded-2xl bg-white p-5 shadow-sm md:col-span-2">
+      <section className="rounded-2xl bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-xl font-bold">My Trips</h2>
@@ -568,7 +547,7 @@ export default function DemoBooking() {
           </span>
         </div>
         {bookings.length > 0 ? (
-          <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-3">
             {bookings.map((booking) => (
               <article
                 key={booking.id}
@@ -600,6 +579,6 @@ export default function DemoBooking() {
           </p>
         )}
       </section>
-    </section>
+    </div>
   );
 }

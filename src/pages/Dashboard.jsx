@@ -21,9 +21,8 @@ import DemoBooking from "./DemoBooking";
 
 export default function Dashboard() {
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_300px] gap-5">
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1fr)_minmax(300px,360px)]">
       <div className="min-w-0 space-y-5">
-        <DemoBooking />
         <Hero />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
@@ -70,7 +69,8 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <div className="space-y-5">
+      <div className="min-w-0 space-y-5">
+        <DemoBooking />
         <AIPlanner />
         <AIAd />
       </div>
